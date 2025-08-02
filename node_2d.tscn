@@ -1,0 +1,142 @@
+[gd_scene load_steps=8 format=3 uid="uid://ve044q3nd1dr"]
+
+[ext_resource type="Texture2D" uid="uid://dskbimi48fi2b" path="res://Sprites/Cars/blue car.png" id="1_kgsn6"]
+[ext_resource type="Script" path="res://Scripts/car2.0.gd" id="1_t6cn1"]
+[ext_resource type="Texture2D" uid="uid://btt0ee7cv2cd" path="res://Sprites/Cars/pink car.png" id="3_2qtd5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7qbaf"]
+size = Vector2(33, 59)
+
+[sub_resource type="Animation" id="Animation_01xib"]
+resource_name = "Hit"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yt1mq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2mk6y"]
+_data = {
+"Hit": SubResource("Animation_01xib"),
+"RESET": SubResource("Animation_yt1mq")
+}
+
+[node name="Main" type="Node2D"]
+
+[node name="Carrinho1" type="CharacterBody2D" parent="."]
+position = Vector2(397, 432)
+rotation = -1.58224
+script = ExtResource("1_t6cn1")
+metadata/_edit_group_ = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Carrinho1"]
+position = Vector2(-18.8271, -15.2164)
+rotation = 1.58224
+amount = 20
+lifetime = 0.5
+randomness = 1.0
+lifetime_randomness = 1.0
+gravity = Vector2(0, 0)
+scale_amount_max = 3.0
+color = Color(0.699653, 0.699653, 0.699653, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="Carrinho1"]
+position = Vector2(-19.1475, 12.7817)
+rotation = 1.58224
+amount = 20
+lifetime = 0.5
+randomness = 1.0
+lifetime_randomness = 1.0
+gravity = Vector2(0, 0)
+scale_amount_max = 3.0
+color = Color(0.699653, 0.699653, 0.699653, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Carrinho1"]
+texture_filter = 1
+rotation = 1.5708
+scale = Vector2(2.21875, 2.15625)
+texture = ExtResource("1_kgsn6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carrinho1"]
+visible = false
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_7qbaf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Carrinho1"]
+libraries = {
+"": SubResource("AnimationLibrary_2mk6y")
+}
+
+[node name="Carrinho2" type="CharacterBody2D" parent="."]
+position = Vector2(548, 429)
+rotation = -1.58224
+script = ExtResource("1_t6cn1")
+left = "left2"
+right = "right2"
+down = "down2"
+up = "up2"
+metadata/_edit_group_ = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Carrinho2"]
+position = Vector2(-18.8271, -15.2164)
+rotation = 1.58224
+amount = 20
+lifetime = 0.5
+randomness = 1.0
+lifetime_randomness = 1.0
+gravity = Vector2(0, 0)
+scale_amount_max = 3.0
+color = Color(0.699653, 0.699653, 0.699653, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="Carrinho2"]
+position = Vector2(-19.1475, 12.7817)
+rotation = 1.58224
+amount = 20
+lifetime = 0.5
+randomness = 1.0
+lifetime_randomness = 1.0
+gravity = Vector2(0, 0)
+scale_amount_max = 3.0
+color = Color(0.699653, 0.699653, 0.699653, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Carrinho2"]
+texture_filter = 1
+rotation = 1.5708
+scale = Vector2(2.21875, 2.15625)
+texture = ExtResource("3_2qtd5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carrinho2"]
+visible = false
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_7qbaf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Carrinho2"]
+libraries = {
+"": SubResource("AnimationLibrary_2mk6y")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.00926, 1.00526)
